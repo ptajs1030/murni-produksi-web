@@ -7,6 +7,7 @@ use App\Http\Controllers\CoreProductController;
 use App\Http\Controllers\CoreRecipeController;
 use App\Http\Controllers\CoreStockOpnameController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DatabaseBackupController;
 use App\Http\Controllers\MCategoryController;
 use App\Http\Controllers\MPackagingSizeController;
 use App\Http\Controllers\MPackagingSizeLevelController;
@@ -154,6 +155,16 @@ Route::middleware('auth')->group(function () {
         // System Optimize Routes
         Route::get('/system/optimize/status', [SystemOptimizeController::class, 'status'])->name('system.optimize.status');
         Route::post('/system/optimize', [SystemOptimizeController::class, 'optimize'])->name('system.optimize.execute');
+
+        // Database Backups (owner: lihat semua & hapus; admin: lihat & download milik sendiri)
+        Route::prefix('system/database-backups')->name('database-backups.')->group(function () {
+            Route::get('/', [DatabaseBackupController::class, 'index'])->name('index');
+            Route::post('/', [DatabaseBackupController::class, 'store'])->name('store');
+            Route::get('/{databaseBackup}/download', [DatabaseBackupController::class, 'download'])->name('download');
+            Route::delete('/{databaseBackup}', [DatabaseBackupController::class, 'destroy'])
+                ->middleware('role:owner')
+                ->name('destroy');
+        });
     });
 });
 
