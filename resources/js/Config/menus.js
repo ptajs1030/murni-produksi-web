@@ -148,6 +148,12 @@ export const MENUS = [
         name: "SYSTEM",
     },
     {
+        name: "Backup Database",
+        icon: "fas fa-database",
+        route: "database-backups.index",
+        roles: ["owner", "admin"],
+    },
+    {
         name: "Pengaturan",
         icon: "fas fa-cog",
         route: "settings.index",
